@@ -8,10 +8,10 @@
 <html>
 <head>
 
-<title>Case Study: Data Lakehouse &amp; BI Reports | Kedros Analytics</title>
+<title>Case Study: Data Lakehouse &amp; e-Mobility BI | Kedros Analytics</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="How Kedros Analytics migrated a Fortune Europe 500 company to a Microsoft Fabric Data Lakehouse and delivered Power BI reporting on e-mobility performance." />
+<meta name="description" content="How Kedros Analytics gave a Fortune Europe 500 company a consolidated view of e-mobility usage, availability, revenue and regional market share, on a Microsoft Fabric lakehouse with automated data quality controls." />
 <link rel="stylesheet" href="assets/css/main.css" />
 <link rel="stylesheet" href="assets/css/custom.css" />
 <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
@@ -47,6 +47,7 @@
 	@media screen and (max-width: 700px) {
 		.k-stat-grid { grid-template-columns: 1fr; }
 	}
+	.k-stat-grid.k-impact-stats { margin-top: 2.25em; }
 </style>
 
 </head>
@@ -75,8 +76,8 @@
 <section class="k-hero k-case-hero">
 	<div class="k-container k-hero-container">
 		<span class="k-case-tag">Case study</span>
-		<h1>Data Lakehouse &amp; BI reports</h1>
-		<p class="k-case-sub">Fortune Europe 500 company &mdash; Microsoft Fabric Medallion Architecture &amp; Power BI</p>
+		<h1>Data lakehouse and e-mobility BI</h1>
+		<p class="k-case-sub">Fortune Europe 500 company &mdash; a consolidated view of e-mobility usage, with additional focus on regional market share</p>
 	</div>
 </section>
 
@@ -86,7 +87,8 @@
 		<div class="k-container">
 			<div class="k-lede-block">
 				<h2>The challenge</h2>
-				<p>One of Europe's 500 biggest companies needed to monitor the financial and operational performance of its growing e-mobility business &mdash; charging station utilization, availability and revenue &mdash; while also managing risk in the global market. Their existing analytical assets needed to move onto a modern, scalable foundation without disrupting the reporting the business relied on.</p>
+				<p>One of Europe&rsquo;s 500 largest companies was growing its electric-vehicle charging business across several markets. Management needed to see how its charging stations were performing (how much they were used, how often they were available and how much revenue they earned) and how each market was evolving.</p>
+				<p>The data behind those answers sat in analytical assets that had to move to a modern, scalable platform, without interrupting the reporting the business relied on every day, and with confidence that the numbers were right.</p>
 			</div>
 		</div>
 	</section>
@@ -96,28 +98,42 @@
 	<section class="k-section k-section--tint">
 		<div class="k-container">
 			<div class="k-lede-block">
-				<h2>What we did</h2>
+				<h2>The impact</h2>
 			</div>
 			<div class="k-approach-list">
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Led the migration to Microsoft Fabric,</strong> designing the Bronze and Silver Lakehouses and the Gold dimensional Data Warehouse, with source-to-destination mapping to control the data distillation process.</p>
+					<p><strong>One view of the e-mobility business.</strong> Charging station utilization, availability and revenue in one place, comparable across markets, with a focus on regional market share.</p>
 				</div>
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Guided the team through the Databricks migration,</strong> expanding notebooks to record SCD Type 2 history in Delta Tables and building the SQL pipelines that populate the full dimensional warehouse, including SCD Type 6 dimensions.</p>
+					<p><strong>Market-by-market comparison.</strong> Reports show how each market evolves over time and against the others, so management sees where the network is gaining or losing ground.</p>
 				</div>
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Built the semantic model and DAX measures</strong> underpinning the Power BI reports, empowering business analysts to run their own analyses.</p>
+					<p><strong>Numbers the business can trust.</strong> Automated data quality controls and monitoring reports catch problems before they reach decision-makers.</p>
 				</div>
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Developed Power BI reports on charging station performance,</strong> covering utilization, availability and revenue, with drill-through, bookmarks, role-based security and paginated reports for ad-hoc downloads.</p>
+					<p><strong>Analysts who answer their own questions.</strong> A governed semantic model lets business analysts run their own analyses instead of waiting for new reports.</p>
 				</div>
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Established a data quality process,</strong> with automated controls and monitoring reports migrated into the new Fabric notebooks and pipelines.</p>
+					<p><strong>Secure, compliant access.</strong> Role-based security and Power BI apps give each user the data they are entitled to see, in line with GDPR and corporate policies.</p>
+				</div>
+			</div>
+			<div class="k-stat-grid k-impact-stats">
+				<div class="k-stat">
+					<span class="k-stat-num">1 view</span>
+					<span class="k-stat-label">of e-mobility usage, availability and revenue, across markets</span>
+				</div>
+				<div class="k-stat">
+					<span class="k-stat-num">Self-service</span>
+					<span class="k-stat-label">analysis for business analysts, on a governed semantic model</span>
+				</div>
+				<div class="k-stat">
+					<span class="k-stat-num">Automated</span>
+					<span class="k-stat-label">data quality controls, before numbers reach a report</span>
 				</div>
 			</div>
 		</div>
@@ -128,20 +144,28 @@
 	<section class="k-section">
 		<div class="k-container">
 			<div class="k-lede-block">
-				<h2>The impact</h2>
+				<h2>How we did it</h2>
 			</div>
-			<div class="k-stat-grid">
-				<div class="k-stat">
-					<span class="k-stat-num">3</span>
-					<span class="k-stat-label">Medallion layers migrated to Microsoft Fabric</span>
+			<div class="k-approach-list">
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>Led the migration to a Microsoft Fabric Medallion lakehouse,</strong> designing the Bronze and Silver lakehouses and the Gold dimensional data warehouse, with source-to-destination mappings to control how the data is refined.</p>
 				</div>
-				<div class="k-stat">
-					<span class="k-stat-num">1</span>
-					<span class="k-stat-label">consolidated view of e-mobility performance across markets</span>
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>Guided the team through migrating the Databricks notebooks and Azure Data Factory pipelines,</strong> adding full change history (SCD Type 2 and Type 6) and incremental loading on Delta tables.</p>
 				</div>
-				<div class="k-stat">
-					<span class="k-stat-num">RLS</span>
-					<span class="k-stat-label">role-based security and Power BI Apps for governed self-service</span>
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>Built the semantic model and DAX measures</strong> behind the Power BI reports, including charger availability calculated from status logs and charging-session durations allocated by hour.</p>
+				</div>
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>Developed the Power BI reports</strong> with drill-through, bookmarks, role-based security, Power BI apps and paginated reports for ad-hoc downloads.</p>
+				</div>
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>Set up the data quality process with the business,</strong> with automated controls and monitoring reports running inside Fabric notebooks and pipelines.</p>
 				</div>
 			</div>
 		</div>

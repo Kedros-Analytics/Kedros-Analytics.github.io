@@ -8,10 +8,10 @@
 <html>
 <head>
 
-<title>Case Study: Power BI Analysis &amp; Modelling | Kedros Analytics</title>
+<title>Case Study: Supply Chain Control Tower | Kedros Analytics</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="How Kedros Analytics built a Power BI supply chain control tower and refactored the analytical model for a Fortune Global 500 company." />
+<meta name="description" content="How Kedros Analytics helped a Fortune Global 500 company see which markets and 3PL providers miss their shipment and delivery goals, while making its Power BI reporting more than 4x more cost-effective." />
 <link rel="stylesheet" href="assets/css/main.css" />
 <link rel="stylesheet" href="assets/css/custom.css" />
 <noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
@@ -47,6 +47,7 @@
 	@media screen and (max-width: 700px) {
 		.k-stat-grid { grid-template-columns: 1fr; }
 	}
+	.k-stat-grid.k-impact-stats { margin-top: 2.25em; }
 </style>
 
 </head>
@@ -75,8 +76,8 @@
 <section class="k-hero k-case-hero">
 	<div class="k-container k-hero-container">
 		<span class="k-case-tag">Case study</span>
-		<h1>Power BI analysis &amp; modelling</h1>
-		<p class="k-case-sub">Fortune Global 500 Company &mdash; Supply Chain Control Tower &amp; Model Refactoring</p>
+		<h1>Supply chain control tower</h1>
+		<p class="k-case-sub">Fortune Global 500 company &mdash; a detailed view of the global markets and 3PL providers that don&rsquo;t meet shipment and delivery goals</p>
 	</div>
 </section>
 
@@ -86,7 +87,8 @@
 		<div class="k-container">
 			<div class="k-lede-block">
 				<h2>The challenge</h2>
-				<p>A Fortune Global 500 company needed visibility into the timeliness and completeness of product deliveries across a global supply chain &mdash; tracking OTIF, sustainability, S&amp;OE and logistics performance in one place. At the same time, growing data volumes were straining the existing Power BI and Snowflake models, driving up cost and slowing reports down.</p>
+				<p>A Fortune Global 500 company shipping products worldwide needed to know, market by market and partner by partner, whether deliveries were arriving on time and in full, and, when they were not, why. Performance was spread across many regions and third-party logistics providers, with no single place to see which ones were falling short or what was driving the losses.</p>
+				<p>At the same time, growing data volumes were slowing down the existing Power BI reports and pushing up the capacity costs of running them. The business needed more insight, without the bill growing with it.</p>
 			</div>
 		</div>
 	</section>
@@ -96,28 +98,42 @@
 	<section class="k-section k-section--tint">
 		<div class="k-container">
 			<div class="k-lede-block">
-				<h2>What we did</h2>
+				<h2>The impact</h2>
 			</div>
 			<div class="k-approach-list">
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Contributed to a balanced scorecard in Power BI</strong> with KPI customization, giving stakeholders one view across OTIF, sustainability, S&amp;OE and logistics.</p>
+					<p><strong>Clear sight of who misses delivery goals.</strong> Global and local teams see which markets and 3PL providers fall short on shipment and delivery targets, instead of finding out through customer complaints.</p>
 				</div>
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Built an OTIF dashboard</strong> showing target and KPI evolution, a Loss Tree, and the key drivers behind global and local OTIF performance.</p>
+					<p><strong>The reasons behind every missed delivery.</strong> A Loss Tree breaks OTIF losses down into their key drivers, so effort goes to the causes that cost the most.</p>
 				</div>
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Developed a 3PL performance reporting pack,</strong> covering shipping and delivery timeliness, inventory accuracy, and root cause analysis across all key 3PL/4PL partners.</p>
+					<p><strong>Fact-based conversations with logistics partners.</strong> Every key 3PL and 4PL partner is scored on shipping and delivery timeliness, inventory accuracy and shipment and receiving accuracy, with the root causes attached.</p>
 				</div>
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Led a refactor of the Power BI and Snowflake models,</strong> redesigning around dimensional modelling principles, introducing surrogate keys, and cleaning up DAX measures and relationships.</p>
+					<p><strong>One scorecard for the whole supply chain.</strong> OTIF, sustainability, S&amp;OE and logistics KPIs sit together in one balanced scorecard, with targets each team can tailor.</p>
 				</div>
 				<div class="k-approach-item">
 					<span class="k-check">&#10003;</span>
-					<p><strong>Validated the results with Tabular Editor, DAX Studio and Fabric monitoring,</strong> confirming the performance and cost gains before rollout.</p>
+					<p><strong>Faster reports at a lower cost.</strong> Reports load faster and cost less to run, so the solution can grow with the data rather than with the budget.</p>
+				</div>
+			</div>
+			<div class="k-stat-grid k-impact-stats">
+				<div class="k-stat">
+					<span class="k-stat-num">>4x</span>
+					<span class="k-stat-label">better report performance for the capacity cost</span>
+				</div>
+				<div class="k-stat">
+					<span class="k-stat-num">2.25x</span>
+					<span class="k-stat-label">faster reports for the people who rely on them</span>
+				</div>
+				<div class="k-stat">
+					<span class="k-stat-num">2.15x</span>
+					<span class="k-stat-label">lower capacity costs to run the same reporting</span>
 				</div>
 			</div>
 		</div>
@@ -128,20 +144,24 @@
 	<section class="k-section">
 		<div class="k-container">
 			<div class="k-lede-block">
-				<h2>The impact</h2>
+				<h2>How we did it</h2>
 			</div>
-			<div class="k-stat-grid">
-				<div class="k-stat">
-					<span class="k-stat-num">2.25x</span>
-					<span class="k-stat-label">improvement in report performance</span>
+			<div class="k-approach-list">
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>A balanced scorecard and an OTIF dashboard in Power BI,</strong> with KPI customization, target tracking, a Loss Tree and key-driver analysis, built together with the Customer Care Analytics team.</p>
 				</div>
-				<div class="k-stat">
-					<span class="k-stat-num">2.15x</span>
-					<span class="k-stat-label">reduction in capacity costs</span>
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>A 3PL performance reporting pack</strong> covering shipping and delivery timeliness, inventory accuracy, shipment and receiving accuracy and root cause analysis across all key 3PL/4PL partners.</p>
 				</div>
-				<div class="k-stat">
-					<span class="k-stat-num">&gt;35%</span>
-					<span class="k-stat-label">storage savings from model optimization</span>
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>A refactor of the Power BI and Snowflake models</strong> around dimensional modelling principles: surrogate keys, leaner DAX measures and relationships, and Tabular Editor optimizations that cut model storage by more than 35%.</p>
+				</div>
+				<div class="k-approach-item">
+					<span class="k-check">&#10003;</span>
+					<p><strong>Measured before rollout</strong> with DAX Studio and Fabric monitoring, so the performance and cost gains were validated rather than assumed.</p>
 				</div>
 			</div>
 		</div>
