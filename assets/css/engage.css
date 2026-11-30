@@ -1,0 +1,614 @@
+/*
+	Kedros Analytics - engagement layer.
+	Site navigation, motion, proof points, CTA band, lightbox.
+	Loaded after custom.css on every page. Scripted behaviour lives in assets/js/kedros.js.
+*/
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5em;
+}
+
+/* Site navigation (sticky) */
+
+.k-nav {
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	background: var(--brand);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+	transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+	.k-nav.is-scrolled {
+		background: rgba(0, 46, 34, 0.96);
+		box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+	}
+
+	.k-nav .k-container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5em;
+		min-height: 3.6em;
+	}
+
+	.k-nav a {
+		border-bottom: 0;
+		text-decoration: none;
+	}
+
+	.k-nav-brand {
+		color: #ffffff !important;
+		font-weight: 800;
+		font-size: 0.82em;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.k-nav-links {
+		display: flex;
+		align-items: center;
+		gap: 1.6em;
+	}
+
+	.k-nav-links a {
+		position: relative;
+		color: rgba(255, 255, 255, 0.82) !important;
+		font-size: 0.92em;
+		font-weight: 600;
+		padding: 0.35em 0;
+		white-space: nowrap;
+		transition: color 0.2s ease;
+	}
+
+	.k-nav-links a:not(.k-nav-cta):after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -2px;
+		height: 2px;
+		background: #ffffff;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.25s ease;
+	}
+
+	.k-nav-links a:hover,
+	.k-nav-links a.is-current {
+		color: #ffffff !important;
+	}
+
+	.k-nav-links a:hover:after,
+	.k-nav-links a.is-current:after {
+		transform: scaleX(1);
+	}
+
+	.k-nav-links a.k-nav-cta {
+		background: #ffffff;
+		color: var(--brand) !important;
+		font-weight: 700;
+		padding: 0.5em 1.25em;
+		border-radius: 999px;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.k-nav-links a.k-nav-cta:hover {
+		color: var(--brand) !important;
+		transform: translateY(-1px);
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+	}
+
+	.k-nav-toggle {
+		display: none;
+		-webkit-appearance: none;
+		appearance: none;
+		background: transparent;
+		border: 0;
+		box-shadow: none;
+		width: 2.6em;
+		height: 2.6em;
+		min-width: 0;
+		padding: 0;
+		line-height: 1;
+		cursor: pointer;
+		position: relative;
+	}
+
+	.k-nav-toggle:hover {
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.k-nav-toggle span,
+	.k-nav-toggle span:before,
+	.k-nav-toggle span:after {
+		content: "";
+		position: absolute;
+		left: 50%;
+		width: 20px;
+		height: 2px;
+		margin-left: -10px;
+		background: #ffffff;
+		transition: transform 0.25s ease, opacity 0.2s ease;
+	}
+
+	.k-nav-toggle span { top: 50%; margin-top: -1px; }
+	.k-nav-toggle span:before { top: -6px; }
+	.k-nav-toggle span:after { top: 6px; }
+
+	.k-nav.is-open .k-nav-toggle span { background: transparent; }
+	.k-nav.is-open .k-nav-toggle span:before { transform: translateY(6px) rotate(45deg); }
+	.k-nav.is-open .k-nav-toggle span:after { transform: translateY(-6px) rotate(-45deg); }
+
+	@media screen and (max-width: 980px) {
+		.k-nav-toggle {
+			display: block;
+		}
+
+		.k-nav-links {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			background: var(--brand-dark);
+			padding: 0.5em 1.25em 1.25em 1.25em;
+			box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+		}
+
+		.k-nav.is-open .k-nav-links {
+			display: flex;
+		}
+
+		.k-nav-links a {
+			padding: 0.85em 0.25em;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		}
+
+		.k-nav-links a:not(.k-nav-cta):after {
+			display: none;
+		}
+
+		.k-nav-links a.k-nav-cta {
+			margin-top: 1em;
+			text-align: center;
+			border-bottom: 0;
+			padding: 0.8em 1.25em;
+		}
+	}
+
+/* Hero: more depth */
+
+.k-hero {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(60em 26em at 12% -10%, rgba(15, 107, 77, 0.16), rgba(15, 107, 77, 0) 60%),
+		radial-gradient(50em 24em at 92% 115%, rgba(0, 59, 43, 0.14), rgba(0, 59, 43, 0) 60%),
+		var(--brand-tint);
+}
+
+	.k-hero .k-container {
+		position: relative;
+	}
+
+.k-hero--home {
+	padding: 5.5em 0 6em 0;
+}
+
+	.k-hero--home h1 {
+		font-size: 2.5em;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+		white-space: normal;
+		max-width: 20em;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.k-hero--home p {
+		font-size: 1.15em;
+	}
+
+	@media screen and (max-width: 980px) {
+		.k-hero--home h1 { font-size: 2em; }
+	}
+
+	@media screen and (max-width: 736px) {
+		.k-hero--home { padding: 3.5em 0 4em 0; }
+		.k-hero--home h1 { font-size: 1.6em; }
+		.k-hero--home p { font-size: 1em; }
+	}
+
+/* The secondary button: outlined, so the primary action stands out.
+   (custom.css declares .k-btn after .k-btn--outline, which hid the outline style.) */
+
+.k-btn.k-btn--outline {
+	background: #ffffff;
+	border: 2px solid var(--brand);
+	color: var(--brand) !important;
+	box-shadow: none;
+	padding: calc(0.95em - 2px) calc(2.1em - 2px);
+}
+
+	.k-btn.k-btn--outline:hover {
+		background: var(--brand);
+		color: #ffffff !important;
+		box-shadow: var(--shadow);
+	}
+
+/* Proof points (animated numbers) */
+
+.k-stats {
+	position: relative;
+	z-index: 2;
+	margin-top: -2.6em;
+}
+
+	.k-stats-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		background: #ffffff;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		box-shadow: 0 16px 40px rgba(0, 59, 43, 0.12);
+	}
+
+	.k-stats-item {
+		padding: 1.6em 1.25em;
+		text-align: center;
+		border-left: 1px solid var(--border);
+	}
+
+	.k-stats-item:first-child {
+		border-left: 0;
+	}
+
+	.k-stats-num {
+		display: block;
+		color: var(--brand);
+		font-size: 2.3em;
+		font-weight: 800;
+		line-height: 1.1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.k-stats-num small {
+		font-size: 0.36em;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		vertical-align: middle;
+		color: var(--brand-light);
+	}
+
+	.k-stats-label {
+		display: block;
+		margin-top: 0.35em;
+		color: var(--muted);
+		font-size: 0.92em;
+	}
+
+	@media screen and (max-width: 700px) {
+		.k-stats { margin-top: -1.75em; }
+		.k-stats-grid { grid-template-columns: 1fr; }
+		.k-stats-item { border-left: 0; border-top: 1px solid var(--border); padding: 1.2em 1em; }
+		.k-stats-item:first-child { border-top: 0; }
+		.k-stats-num { font-size: 1.9em; }
+	}
+
+/* Cards: hover feedback */
+
+.k-card,
+.k-testimonial-card,
+.k-example,
+.k-partner-card,
+.k-person-card,
+.k-stat {
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+	.k-card:hover,
+	.k-testimonial-card:hover,
+	.k-partner-card:hover,
+	.k-person-card:hover,
+	.k-stat:hover {
+		transform: translateY(-4px);
+		border-color: rgba(15, 107, 77, 0.35);
+		box-shadow: 0 16px 38px rgba(0, 59, 43, 0.14);
+	}
+
+	.k-example:hover {
+		border-color: rgba(15, 107, 77, 0.35);
+		box-shadow: 0 16px 38px rgba(0, 59, 43, 0.14);
+	}
+
+/* Card icon, tag and numbered step */
+
+.k-icon {
+	width: 52px;
+	height: 52px;
+	border-radius: 12px;
+	background: var(--brand-tint);
+	color: var(--brand);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1.1em;
+	transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+	.k-icon svg {
+		width: 26px;
+		height: 26px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.k-card:hover .k-icon {
+		background: var(--brand);
+		color: #ffffff;
+		transform: scale(1.06);
+	}
+
+.k-tag {
+	display: inline-block;
+	align-self: flex-start;
+	background: var(--brand-tint);
+	color: var(--brand);
+	font-size: 0.72em;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 0.35em 0.8em;
+	border-radius: 999px;
+	margin-bottom: 0.9em;
+}
+
+.k-step {
+	display: block;
+	color: var(--brand-light);
+	font-size: 0.8em;
+	font-weight: 800;
+	letter-spacing: 0.16em;
+	margin-bottom: 0.6em;
+}
+
+/* Cards that are one big link */
+
+.k-card--link {
+	position: relative;
+}
+
+	.k-card--link a.k-link:after {
+		content: "";
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		border-radius: var(--radius);
+	}
+
+	.k-card--link p a {
+		position: relative;
+		z-index: 1;
+	}
+
+a.k-link {
+	transition: color 0.2s ease;
+}
+
+/* Closing call-to-action band */
+
+.k-cta-band {
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(40em 20em at 85% 0%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 60%),
+		linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 55%, var(--brand-light) 100%);
+	padding: 4.5em 0;
+	text-align: center;
+}
+
+	.k-cta-band h2 {
+		color: #ffffff;
+		font-size: 1.9em;
+		font-weight: 800;
+		line-height: 1.25;
+		margin: 0 0 0.5em 0;
+	}
+
+	.k-cta-band p {
+		color: rgba(255, 255, 255, 0.85);
+		max-width: 40em;
+		margin: 0 auto 1.9em auto;
+		font-size: 1.05em;
+	}
+
+	.k-cta-band .k-hero-actions {
+		justify-content: center;
+	}
+
+	.k-cta-band .k-btn {
+		background: #ffffff;
+		color: var(--brand) !important;
+		box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+	}
+
+	.k-cta-band .k-btn:hover {
+		background: var(--brand-tint);
+	}
+
+	.k-cta-band .k-btn--ghost {
+		background: transparent;
+		color: #ffffff !important;
+		border: 2px solid rgba(255, 255, 255, 0.6);
+		box-shadow: none;
+		padding: calc(0.95em - 2px) calc(2.1em - 2px);
+	}
+
+	.k-cta-band .k-btn--ghost:hover {
+		background: rgba(255, 255, 255, 0.12);
+		border-color: #ffffff;
+	}
+
+	@media screen and (max-width: 736px) {
+		.k-cta-band { padding: 3.5em 0; }
+		.k-cta-band h2 { font-size: 1.5em; }
+	}
+
+/* The band replaces the gap the page used to leave above the footer */
+
+#main.k-main--flush {
+	padding-bottom: 0;
+}
+
+/* Scroll reveal (only when scripts run and motion is welcome) */
+
+.k-js .k-reveal {
+	opacity: 0;
+	transform: translateY(22px);
+	transition: opacity 0.6s ease, transform 0.6s ease;
+	transition-delay: var(--k-delay, 0s);
+}
+
+.k-js .k-reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+/* Once revealed, hover effects should respond at once */
+
+.k-js .k-reveal.is-settled {
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+	transition-delay: 0s;
+}
+
+/* Zoomable slide images */
+
+.k-zoom .k-example-media.k-media-img {
+	cursor: zoom-in;
+}
+
+	.k-example-media.k-media-img img {
+		transition: transform 0.35s ease;
+	}
+
+	.k-zoom .k-example-media.k-media-img:hover img {
+		transform: scale(1.04);
+	}
+
+.k-lightbox {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2000;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1em;
+	padding: 2em;
+	background: rgba(0, 25, 18, 0.9);
+	cursor: zoom-out;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+	.k-lightbox.is-open {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.k-lightbox img {
+		max-width: min(1200px, 100%);
+		max-height: 82vh;
+		border-radius: 8px;
+		background: #ffffff;
+		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+	}
+
+	.k-lightbox p {
+		color: rgba(255, 255, 255, 0.85);
+		margin: 0;
+		max-width: 60em;
+		text-align: center;
+		font-size: 0.92em;
+	}
+
+/* Back to top */
+
+.k-top {
+	position: fixed;
+	right: 1.25em;
+	bottom: 1.25em;
+	z-index: 900;
+	width: 2.9em;
+	height: 2.9em;
+	border-radius: 50%;
+	background: var(--brand);
+	color: #ffffff !important;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1em;
+	font-weight: 700;
+	text-decoration: none !important;
+	border: 0 !important;
+	box-shadow: 0 8px 22px rgba(0, 59, 43, 0.3);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(10px);
+	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s ease;
+}
+
+	.k-top.is-visible {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+
+	.k-top:hover {
+		background: var(--brand-light);
+	}
+
+/* Keyboard focus */
+
+.k-btn:focus-visible,
+.k-nav a:focus-visible,
+.k-nav-toggle:focus-visible,
+a.k-link:focus-visible,
+.k-tool-card:focus-visible,
+.k-example-media:focus-visible,
+.k-top:focus-visible {
+	outline: 3px solid #7fd1b0;
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+
+	.k-card:hover,
+	.k-testimonial-card:hover,
+	.k-partner-card:hover,
+	.k-person-card:hover,
+	.k-stat:hover,
+	.k-tool-card:hover,
+	.k-btn:hover {
+		transform: none;
+	}
+}
