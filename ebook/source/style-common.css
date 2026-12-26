@@ -1,0 +1,22 @@
+/* shared by the PDF and the EPUB */
+h1, h2, h3, table, figcaption, .admonition-title, .label { font-family: "LatoWeb", "Lato", "Lato Web", "Segoe UI", sans-serif; }
+figure { margin: 1.3em 0; }
+figure img { width: 100%; height: auto; display: block; }
+figcaption { font-size: 0.78em; line-height: 1.35; color: #5F646B; margin-top: 0.5em; }
+figcaption b { color: #003B2B; }
+table { border-collapse: collapse; width: 100%; font-size: 0.78em; line-height: 1.35; margin: 1.2em 0; }
+th { text-align: left; color: #003B2B; border-bottom: 1.2px solid #003B2B; padding: 0.4em 0.6em 0.4em 0; vertical-align: bottom; }
+td { border-bottom: 0.6px solid #D5DADD; padding: 0.42em 0.6em 0.42em 0; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+blockquote { margin: 1.1em 0; padding: 0 0 0 1em; border-left: 2.5px solid #A9CDBC; }
+.admonition { margin: 1.3em 0; padding: 0.75em 1em 0.8em; background: #F3F6F5; }
+.admonition p { margin: 0 0 0.5em; }
+.admonition p:last-child, .admonition ul:last-child, .admonition li:last-child { margin-bottom: 0; }
+.admonition-title { font-weight: 700; font-size: 0.82em; color: #003B2B; margin-bottom: 0.35em !important; }
+.decision { background: #003B2B; color: #fff; }
+.decision .admonition-title { color: #A9CDBC; }
+.keep { background: #DCE9E2; }
+.try { background: #fff; border: 1.2px solid #407C62; }
+.warning { background: #F8EAE6; }
+a { color: #255A4A; }
+.portrait { width: 34%; float: right; margin: 0 0 0.8em 1.2em; }

@@ -1,0 +1,55 @@
+@page { size: 6in 9in; margin: 0.85in 0.72in 0.8in 0.78in; }
+@page { @top-left { font: 7.6pt "LatoWeb", "Lato", "Segoe UI", sans-serif; color: #7A8087; vertical-align: bottom; padding-bottom: 0.2in; }
+        @bottom-right { font: 8pt "LatoWeb", "Lato", "Segoe UI", sans-serif; color: #5F646B; vertical-align: top; padding-top: 0.2in; } }
+@page bare { margin: 0; @top-left { content: none; } @bottom-right { content: none; } }
+@page front { @top-left { content: none; } @bottom-right { content: counter(page); } }
+html { font: 10.4pt/1.5 Cambria, Georgia, serif; color: #2D2F31; -webkit-print-color-adjust: exact; }
+body { margin: 0; }
+p { margin: 0 0 0.72em; orphans: 2; widows: 2; }
+li { margin: 0 0 0.35em; }
+ul, ol { margin: 0 0 0.9em; padding-left: 1.3em; }
+section { break-before: page; }
+h1 { font-size: 21pt; line-height: 1.16; font-weight: 700; color: #003B2B; margin: 0 0 0.9em; text-wrap: balance; }
+.label { font-size: 9pt; font-weight: 700; color: #407C62; margin: 0.35in 0 0.12in; }
+h2 { font-size: 13.2pt; line-height: 1.25; color: #003B2B; margin: 1.6em 0 0.5em; break-after: avoid; text-wrap: balance; }
+h3 { font-size: 11pt; color: #003B2B; margin: 1.3em 0 0.4em; break-after: avoid; }
+figure, tr, .admonition, blockquote { break-inside: avoid; }
+thead { display: table-header-group; }
+.short, .k3 { break-inside: avoid; }
+.lead { break-after: avoid; }
+.footnote-backref { display: none; }
+.canvas-table td { height: 0.52in; }
+.canvas-table th:first-child { width: 42%; }
+.contents .split { break-before: page; }
+.admonition li { break-inside: avoid; }
+a { text-decoration: none; }
+a.x { white-space: nowrap; }
+.footnote { font-size: 8.4pt; line-height: 1.4; color: #5F646B; margin-top: 1.5em; }
+.footnote hr { border: 0; border-top: 0.6px solid #C2C7CC; width: 30%; margin: 0 0 0.6em; }
+.footnote ol { padding-left: 1.1em; }
+sup { line-height: 0; }
+
+/* cover and part pages */
+.cover, .part { page: bare; }
+.cover { break-before: auto; }
+.fill { contain: size; break-inside: avoid; box-sizing: border-box; width: 6in; height: 9in; background: #003B2B; color: #fff; position: relative; overflow: hidden; }
+.cover .fill { padding: 0.75in 0.7in; }
+.cover h1 { color: #fff; font-size: 35pt; line-height: 1.07; margin: 0 0 0.24in; }
+.cover .sub { font: 13pt/1.42 "LatoWeb", "Lato", sans-serif; color: #C9DCD0; margin: 0; max-width: 4.1in; }
+.cover img { position: absolute; right: 0.62in; bottom: 0.72in; height: 3.55in; opacity: 1; }
+.cover .by { position: absolute; left: 0.7in; bottom: 0.72in; font: 13pt/1.4 "LatoWeb", "Lato", sans-serif; margin: 0; }
+.cover .by span { display: block; font-size: 10.5pt; color: #A9CDBC; }
+.part .fill { padding: 2.5in 0.78in; }
+.part .label { color: #A9CDBC; font: 700 11pt "LatoWeb", "Lato", sans-serif !important; margin: 0 0 0.12in; }
+.part h1 { color: #fff; font-size: 28pt; margin: 0 0 0.25in; }
+.part p { font: 11.5pt/1.55 Cambria, serif; color: #DCE9E2; max-width: 3.9in; }
+.imprint { page: front; font-size: 9pt; line-height: 1.5; }
+.imprint .push { height: 2.6in; }
+.contents { page: front; font-family: "LatoWeb", "Lato", "Segoe UI", sans-serif; }
+.contents h1 { margin: 0.2in 0 0.3in; }
+.contents .row { display: flex; font-size: 9.4pt; line-height: 1.35; margin: 0 0 0.42em; break-inside: avoid; }
+.contents .row a { color: #2D2F31; flex: 1; padding-right: 1em; }
+.contents .n { width: 1.7em; color: #407C62; flex: none; }
+.contents .pg { color: #5F646B; }
+.contents .partrow { font-weight: 700; color: #003B2B; font-size: 9.8pt; margin: 1.15em 0 0.5em; break-after: avoid; }
+.contents .partrow a { color: #003B2B; }
