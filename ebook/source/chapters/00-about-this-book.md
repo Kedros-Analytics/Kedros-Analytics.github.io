@@ -2,7 +2,7 @@
 
 Every organization has data. Very few turn it into clarity.
 
-I have spent more than twenty years working in data and analytics, for more than thirty European organizations, and most of that time inside large companies. Large companies have analysts, data engineers, licenses, consultants and committees. They also have a habit that I have come to respect more than any of those: before an important decision, somebody is expected to show the numbers.
+I have spent more than twenty years in data and analytics, as a data analyst, data architect, data engineer, BI manager and consultant, for more than thirty European organizations. Most of that time was inside large companies, working alongside skilled people in all of those roles. I saw what their work makes possible: before an important decision, somebody can show the numbers, and the people deciding expect to see them.
 
 Smaller companies make decisions that matter just as much to the people who work there. They decide how much stock to buy, who works on Saturday, which customer to call, which machine to pay for. They usually make them on experience, quickly, and with nobody asking what the last such decision was worth. For a long time that was a reasonable way to work, because the alternative cost a fortune. It no longer does. What used to need an enterprise team and an enterprise budget is within reach of a company with a few people and a set of ordinary exports from its accounting and sales systems.
 

@@ -61,7 +61,7 @@ This is a plan for starting, for a company with no data team and one person who 
 
 **Enter the result in the ledger,** in money, once or yearly, contribution and not revenue. Also if it is zero.
 
-**Tell people.** One page, one number, and the name of the colleague who made the change. Not the name of the analyst.
+**Tell people.** One page, one number, and the names of the people behind it: the colleague who made the change and the analyst who showed it was worth making.
 
 **Decide what continues.** Which routine, who, how often?
 

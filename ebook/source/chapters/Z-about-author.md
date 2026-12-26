@@ -4,7 +4,7 @@
 
 **Matt Protopapas, PhD,** is an independent data and analytics consultant and the founder of Kedros Analytics. He designs and builds analytical systems and processes that help large corporations and smaller companies turn operational data into better decisions.
 
-In more than twenty years he has worked with over thirty European organizations as a BI manager, data analyst, data scientist and data engineer, in sectors that include banking, supply chain, pharmaceuticals, energy, chemicals and consumer goods. He writes about practical analytics for small and mid-sized companies on his blog, and publishes free demos that anyone can download and adapt.
+In more than twenty years he has worked with over thirty European organizations as a BI manager, data analyst, data architect and data engineer, in sectors that include banking, supply chain, pharmaceuticals, energy, chemicals and consumer goods. He writes about practical analytics for small and mid-sized companies on his blog, and publishes free demos that anyone can download and adapt.
 
 ## Let's find your first quick win
 
