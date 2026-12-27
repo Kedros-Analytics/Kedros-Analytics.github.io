@@ -406,6 +406,7 @@ html {
 	}
 
 a.k-link {
+	display: inline-block; /* a link moves to the next line whole, arrow included */
 	transition: color 0.2s ease;
 }
 

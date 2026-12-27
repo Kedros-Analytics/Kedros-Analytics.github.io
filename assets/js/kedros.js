@@ -170,3 +170,10 @@
 		});
 	}
 })();
+
+// Phones get the vertical TikTok animation; everything else keeps the YouTube link.
+if (/iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent)) {
+	document.querySelectorAll('a[data-mobile-href]').forEach(function (link) {
+		link.href = link.getAttribute('data-mobile-href');
+	});
+}
