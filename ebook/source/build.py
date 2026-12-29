@@ -67,6 +67,8 @@ def load():
 
 
 def order(f):
+    if f.stem.startswith("Z"):  # About the author: right after "Before you start", before Part One
+        return "000z"
     return ("0" if f.stem[0].isdigit() else "1") + f.stem
 
 
